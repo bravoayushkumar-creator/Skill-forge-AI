@@ -91,6 +91,15 @@ It answers the core question every student faces:
 - `AI_API_KEY` *(optional)*: Google Gemini API key
 - `GITHUB_TOKEN` *(optional)*: GitHub Personal Access Token for higher API rate limits
 
+### Option C: Live Cloud Hosting (Free Tier — Render Backend + Vercel / GitHub Pages Frontend)
+1. **Backend + PostgreSQL (`Render.com`)**:
+   - Sign in at [render.com](https://render.com) with GitHub -> **New +** -> **Blueprint** -> select `bravoayushkumar-creator/Skill-forge-AI` (uses [`render.yaml`](render.yaml) automatically).
+   - Once deployed, copy your live backend URL (e.g. `https://skillforge-backend.onrender.com`).
+2. **Frontend (`Vercel` — Recommended)**:
+   - Import `bravoayushkumar-creator/Skill-forge-AI` on Vercel with Root Directory = `frontend`, Framework = `Vite`, and Environment Variable `VITE_API_URL=https://skillforge-backend.onrender.com` ([`frontend/vercel.json`](frontend/vercel.json) handles React Router rewrites).
+   - Update `FRONTEND_URL` on Render to include your Vercel domain for CORS.
+3. *(Optional)* **Frontend on GitHub Pages**: Enable **Settings -> Pages -> Source: GitHub Actions**, add repo variable `VITE_API_URL` pointing to your Render backend URL, and run the **Deploy Frontend to GitHub Pages** workflow.
+
 ---
 
 ## 6. Verification
