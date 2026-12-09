@@ -1,0 +1,15 @@
+# Environment variables & secrets
+.env
+*.env.local
+
+# Build & Dependency outputs
+backend/target/
+backend/data/
+backend/uploads/
+frontend/node_modules/
+frontend/dist/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db

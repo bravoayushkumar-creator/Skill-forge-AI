@@ -1,0 +1,45 @@
+server:
+  port: ${PORT:8081}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: skillforge-backend
+  
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/skillforge;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE;NON_KEYWORDS=YEAR}
+    username: ${DATABASE_USERNAME:${DB_USERNAME:sa}}
+    password: ${DATABASE_PASSWORD:${DB_PASSWORD:}}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
+  
+  jpa:
+    database-platform: ${JPA_DIALECT:org.hibernate.dialect.H2Dialect}
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# Custom Application Security & Integration Configurations
+app:
+  jwt:
+    secret: ${JWT_SECRET:your_super_secret_jwt_key_that_is_at_least_256_bits_long_and_secure_for_production_use_123456}
+    expiration-ms: 86400000 # 24 Hours
+  github:
+    token: ${GITHUB_TOKEN:}
+  ai:
+    api-key: ${AI_API_KEY:}
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:5173}
